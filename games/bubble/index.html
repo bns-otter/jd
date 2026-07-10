@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- maximum-scale=1: 안드로이드는 user-scalable=no만으로 줌이 완전히 막히지 않는다 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>중덕 버블 슈터 — JOONGDUCK Bubble Shooter</title>
+  <link rel="icon" type="image/svg+xml" href="common/logo/jd-logo-ko.svg" />
+  <style>
+    /* T머니 둥근바람체 — public/fonts/ 셀프 호스팅 (CDN 의존 없이 오프라인/LAN에서도 동작).
+       일반 텍스트 400, 강조 800. 선행 슬래시 없는 상대경로여야 base:'./' 빌드에서 동작 */
+    @font-face {
+      font-family: 'TMoneyDungunbaram';
+      src: url('fonts/tmoney-round-wind-regular.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'TMoneyDungunbaram';
+      src: url('fonts/tmoney-round-wind-extrabold.woff') format('woff');
+      font-weight: 800;
+      font-display: swap;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #241d18; /* 레터박스 — 크림 게임 화면이 도드라지는 웜 다크 */
+      /* 모바일: 더블탭 줌/300ms 지연 방지, 길게 눌러 선택 방지 */
+      touch-action: manipulation;
+      /* 안드로이드 당겨서-새로고침 방지 */
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    /* touch-action은 상속되지 않는다 — 게임 영역 전체(캔버스/오버레이/버튼)에서
+       더블탭 줌·팬 등 브라우저 제스처를 차단해야 연타 발사가 줌으로 새지 않는다 */
+    #app, #app * {
+      touch-action: none;
+    }
+    #app {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 480px;
+      height: 800px;
+      transform-origin: center center;
+      /* scale은 리사이즈 시 JS에서 갱신 */
+    }
+    #game-canvas {
+      position: absolute;
+      inset: 0;
+      width: 480px;
+      height: 800px;
+      display: block;
+    }
+    #ui-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'TMoneyDungunbaram', 'Segoe UI', system-ui, sans-serif;
+      font-weight: 400; /* 일반 텍스트 기본 웨이트 — 강조는 800 */
+      color: #4a3b30; /* 크림 배경 위 기본 텍스트 — BrandTheme THEME.css.text와 동일 값 */
+      user-select: none;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-CBMZGLKv.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-D8uwnq2V.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Bj59uMij.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+    <div id="ui-overlay"></div>
+  </div>
+</body>
+</html>
